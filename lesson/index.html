@@ -34,7 +34,16 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs-3)/1.55 var(--f);-webkit-font-smoothing:antialiased}
 p,li,.moral,.tr-x,.scene-cap,.ord-cap,.bm-ru,.why{text-wrap:pretty;hyphens:auto;-webkit-hyphens:auto}
 .qa .ans p{max-width:58ch}
-.v2-cap{max-width:68ch;margin-left:auto;margin-right:auto}
+.v2-cap{max-width:68ch;margin:14px auto 0;font-size:var(--fs-2);line-height:1.5;color:var(--ink-2)}
+.pager{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
+.rb{width:42px;height:42px;padding:0;border-radius:50%;border:0;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--grey);display:inline-grid;place-items:center;font-size:18px;line-height:1;transition:box-shadow .2s,color .2s,background .2s,scale .2s}
+.rb:hover{box-shadow:inset 0 0 0 1.5px var(--blue);color:var(--blue);scale:1.06}
+.rb#stNext{background:var(--blue);color:#fff;box-shadow:0 8px 16px -8px rgba(44,180,254,.9)}
+.rb#stNext:hover{background:var(--blue-2);color:#fff}
+.rb:disabled{opacity:.4;cursor:default;scale:1}
+.dotz{display:flex;align-items:center;gap:6px;margin:0 6px}
+.dotz i{width:8px;height:8px;border-radius:4px;background:var(--grey);transition:width .3s,background .3s}
+.dotz i.on{width:22px;background:var(--blue)}
 h1,h2,h3,h4,.aph,.tr-s,.det-s,.seat-sent,.bm-de{text-wrap:balance;hyphens:manual;-webkit-hyphens:manual}
 button,.btn,.tabs button,.tbl-sw button,.chips button,.pill,.flag,.tagq,.hs .lab,.ow,.ord-chip,.tok,.bub,.qrow,.logo,.nav a{hyphens:manual;-webkit-hyphens:manual}
 main{overflow-x:clip;position:relative}
@@ -153,8 +162,8 @@ section{position:relative}
 .sv-h b{font-size:var(--fs-4);font-weight:600;line-height:1.15}
 .sv-h small{display:block;font-size:var(--fs-1);color:var(--mute);font-weight:400}
 .sv ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:5px}
-.sv li{display:flex;gap:8px;align-items:center;font-size:var(--fs-2);color:var(--ink-2)}
-.sv li .ic{color:var(--blue);font-size:14px}
+.sv li{display:block;position:relative;padding-left:22px;font-size:var(--fs-2);color:var(--ink-2)}
+.sv li .ic{position:absolute;left:0;top:.3em;color:var(--blue);font-size:14px}
 .sv li b{color:var(--ink);font-weight:600}
 .sv-f{display:flex;align-items:center;gap:10px;margin-top:auto}
 .sv-f small{font-size:var(--fs-1);color:var(--mute);white-space:nowrap}
@@ -196,9 +205,8 @@ section{position:relative}
 .tbl-note b{color:var(--blue-d)}
 
 /* plans (mich vs mir) */
-.plans{display:grid;grid-auto-flow:column;grid-auto-columns:80%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px var(--gut) 20px;margin:0 calc(var(--gut)*-1);scroll-padding:0 var(--gut);scrollbar-width:none;align-items:center}
-.plans::-webkit-scrollbar{display:none}
-.plan{scroll-snap-align:center;background:var(--soft);border-radius:14px;padding:24px 18px 20px;text-align:center}
+.plans{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:12px 0 20px;max-width:520px;margin:0 auto;align-items:center}
+.plan{background:var(--soft);border-radius:14px;padding:24px 18px 20px;text-align:center}
 .plan.mid{background:#fff;box-shadow:0 26px 60px -30px rgba(0,0,0,.35);padding:30px 20px 24px}
 .plan h3{font:600 var(--fs-4)/1.2 var(--f);margin:0 0 4px}
 .plan .cnt{font-size:var(--fs-1);color:var(--mute);margin:0 0 14px}
@@ -269,29 +277,23 @@ section{position:relative}
 .legend i.dt{background:var(--ink)}
 
 /* team carousel */
-.team{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;max-width:760px;margin:0 auto;min-height:330px}
-.tcard{flex:none;width:30%;text-align:left;border:0;background:none;padding:0;transition:width .45s,opacity .45s}
-.tcard .ph{border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#f3f5f8,#dfe4ea);aspect-ratio:1/1;display:grid;place-items:end center}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px;max-width:760px;margin:0 auto}
+.tcard{display:block;width:100%;text-align:left;border:0;background:none;padding:0;color:inherit}
+.tcard .ph{transition:translate .25s,box-shadow .25s;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#f3f5f8,#dfe4ea);aspect-ratio:1/1;display:grid;place-items:end center}
 .tcard .ph svg{width:94%}
+.tcard:hover .ph{translate:0 -4px;box-shadow:0 14px 26px -16px rgba(0,0,0,.45)}
+.tcard:hover b{color:var(--blue-d)}
 .tcard b{display:block;font-size:var(--fs-3);font-weight:600;margin-top:10px}
 .tcard small{display:block;font-size:var(--fs-1);color:var(--mute)}
 .tcard small em{font-style:normal;color:var(--blue);font-weight:600}
-.tcard.c{width:38%}
-.tcard.c b{font-size:var(--fs-4)}
-.tcard.c small{font-size:var(--fs-2);color:var(--mute)}
-.tcard.s{opacity:.85}
-.team .circ{position:absolute;top:38%;z-index:3}
-.team .circ.l{left:31%}.team .circ.r{right:31%}
 
 /* reviews (verbs speak) */
-.revs{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--gut) 16px;margin:0 calc(var(--gut)*-1);scroll-padding:0 var(--gut);scrollbar-width:none}
-.revs::-webkit-scrollbar{display:none}
-.rv-c{scroll-snap-align:start;background:var(--soft);border-radius:14px;padding:18px 18px 20px}
+.revs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:6px 0 16px}
+.rv-c{background:var(--soft);border-radius:14px;padding:18px 18px 20px}
 .rv-c p{margin:8px 0 0;font-size:var(--fs-2);line-height:1.5;color:var(--ink-2)}
 .rv-c p b{color:var(--ink)}
 .rev-h{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
 .rev-h .h2{margin:0}
-.rev-h .nv{display:flex;gap:8px}
 
 /* lead form = trainer */
 .lead-card{max-width:640px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 30px 70px -36px rgba(0,0,0,.4);padding:30px 18px 24px;text-align:center;position:relative;overflow:hidden}
@@ -471,8 +473,7 @@ html:not(.gs) .rv:not(.in){transform:translateY(26px)}
 
 @media (min-width:600px){
   .svc{grid-template-columns:1fr 1fr}
-  .plans{grid-auto-columns:46%}
-  .revs{grid-auto-columns:46%}
+  .revs{grid-template-columns:1fr 1fr}
   .look-in{grid-template-columns:1fr auto}
 }
 @media (min-width:900px){
@@ -487,10 +488,8 @@ html:not(.gs) .rv:not(.in){transform:translateY(26px)}
   .stages{padding:46px 50px}
   .story{grid-template-columns:42% 58%}
   .story-b{padding:32px 34px}
-  .plans{grid-auto-flow:row;grid-template-columns:1fr 1.15fr 1fr;overflow:visible;margin:0;padding:12px 0 0}
+  .plans{grid-template-columns:1fr 1.15fr 1fr;max-width:none;padding:12px 0 0}
   .banner{padding:70px 0}
-  .team{min-height:400px}
-  .revs{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:6px 0 0}
   .cs{display:grid;grid-template-columns:1fr 1fr;column-gap:34px}
   .fg{grid-template-columns:1.4fr 1fr 1fr}
 }
@@ -1013,7 +1012,7 @@ html:not(.gs) .rv:not(.in){transform:translateY(26px)}
 <section class="sec soft" id="team">
   <div class="wrap">
     <h2 class="h2">Наша команда<br> <em>- наша гордость</em></h2>
-    <p class="sub">Восемь лиц и у каждого своё местоимение. Листай стрелками, жми на фото.</p>
+    <p class="sub">Восемь лиц и у каждого своё местоимение. Жми на фото.</p>
     <div class="team" id="teamC"></div>
   </div>
 </section>
@@ -1021,7 +1020,7 @@ html:not(.gs) .rv:not(.in){transform:translateY(26px)}
 <!-- REVIEWS: verbs speak -->
 <section class="sec" id="reviews">
   <div class="wrap">
-    <div class="rev-h"><h2 class="h2"><em>Отзывы</em> о работе</h2><div class="nv"><button class="circ" type="button" id="rvL" aria-label="Назад"><svg class="ic"><use href="#i-arrow-left"/></svg></button><button class="circ" type="button" id="rvR" aria-label="Вперёд"><svg class="ic"><use href="#i-arrow-right"/></svg></button></div></div>
+    <div class="rev-h"><h2 class="h2"><em>Отзывы</em> о работе</h2></div>
     <p class="sub" style="margin-top:12px">Слово глаголам. Они устали, что их путают.</p>
     <div class="revs" id="revs">
       <article class="rv-c rv"><div class="who"><div><b>sich setzen</b><small>садиться</small></div><span class="stars">★★★★☆</span></div>
@@ -1377,27 +1376,12 @@ function sichInit(){
       ['sie','они','sich','sich','Sie freuen sich.', bust(K, -46, .78) + bust(C, 70, .78)],
       ['Sie','Вы, вежливо','sich','sich','Freuen Sie sich?', bust(Sie)]
     ];
-    var box = $('#teamC'), i = 0, auto = null, touched = false;
+    var box = $('#teamC');
     function card(k, cls){
       var t = T[(k + T.length) % T.length];
       return '<button class="tcard ' + cls + '" type="button" data-say="' + esc(t[4]) + '"><span class="ph"><svg viewBox="0 0 200 240" aria-hidden="true">' + t[5] + '</svg></span><b>' + t[0] + ' · ' + t[1] + '</b><small>Akk <em>' + t[2] + '</em> · Dat <em>' + t[3] + '</em></small></button>';
     }
-    function render(dir){
-      box.innerHTML = card(i-1, 's') + card(i, 'c') + card(i+1, 's') +
-        '<button class="circ l" type="button" aria-label="Назад"><svg class="ic"><use href="#i-arrow-left"/></svg></button><button class="circ r" type="button" aria-label="Вперёд"><svg class="ic"><use href="#i-arrow-right"/></svg></button>';
-      $('.circ.l', box).onclick = function(){ touched = true; clearInterval(auto); i = (i-1+T.length) % T.length; render(-1); };
-      $('.circ.r', box).onclick = function(){ touched = true; clearInterval(auto); i = (i+1) % T.length; render(1); };
-      if(ANIM && dir) G.from($$('.tcard', box), {x:dir*40, duration:.5, ease:'power3.out', stagger:.04});
-    }
-    render(0);
-    if(!reduce) whenVisible(box, function(){ if(touched || auto) return; auto = setInterval(function(){ if(touched){ clearInterval(auto); return; } i = (i+1) % T.length; render(1); }, 2600); }, function(){ clearInterval(auto); auto = null; });
-  })();
-
-  /* ---------- reviews scroll arrows ---------- */
-  (function(){
-    var r = $('#revs');
-    function go(d){ var c = $('.rv-c', r); r.scrollBy({left:d*(c ? c.offsetWidth + 14 : 300), behavior:'smooth'}); }
-    $('#rvL').onclick = function(){ go(-1); }; $('#rvR').onclick = function(){ go(1); };
+    box.innerHTML = T.map(function(_, k){ return card(k, ''); }).join('');
   })();
 
   /* ---------- trainer (lead-form styled quiz) ---------- */
@@ -1617,6 +1601,7 @@ function sichInit(){
       cur = n;
       lab.textContent = s.l; sent.innerHTML = s.s; cap.innerHTML = s.c;
       $$('i', dots).forEach(function(d, i){ d.classList.toggle('on', i === n); });
+      $('#stPrev').disabled = n === 0; $('#stNext').disabled = n === S.length - 1;
       obj.style.opacity = s.obj === 'q1' && n === 0 ? .55 : 1;
       if(instant && ANIM){ var a = pos(me, s.me), b = pos(obj, s.obj); G.set(me, {x:a.x, y:a.y}); G.set(obj, {x:b.x, y:b.y}); return; }
       move(obj, s.obj, 0);
