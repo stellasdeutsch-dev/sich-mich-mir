@@ -1222,7 +1222,6 @@ function sichInit(){
   }
   if(G){ document.documentElement.classList.add('gs'); ScrollTrigger.config({ignoreMobileResize:true}); }
   var ST = G && window.SplitText, ANIM = G && !reduce;
-  var AD = !!document.getElementById('platform');
   function $(s,r){ return (r||document).querySelector(s); }
   function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
   function whenVisible(el, on, off, th){
@@ -1527,7 +1526,7 @@ function sichInit(){
       var msg = s === 6 ? 'Шесть из шести. Можно на собеседование. Можно даже представиться.' : s >= 4 ? 'Почти. Вернись к детектору: ищи вторую вещь в Akkusativ.' : 'Нормально. Я на собеседовании сделал хуже. Пролистай шпаргалку и попробуй ещё раз.';
       box.innerHTML = '<h2 class="h2">Заявка <em>обработана</em></h2>' + bar() + '<div class="tr-res"><div class="big">' + s + '/6</div><p class="q" style="margin:4px 0 18px">' + msg + '</p>' +
         '<div style="display:grid;gap:10px;max-width:360px;margin:0 auto"><button class="btn" type="button" id="trAgain"><svg class="ic"><use href="#i-repeat"/></svg>Ещё раз</button>' +
-        (AD ? '<a class="btn out" href="#platform">Таких гайдов 300+</a>' : '<a class="btn out" href="#cheat">Шпаргалка</a>') + '</div></div>';
+        '<a class="btn out" href="#cheat">Шпаргалка</a>' + '</div></div>';
       $('#trAgain').onclick = function(){ qi = 0; res = []; draw(); };
       if(ANIM){ G.from('.tr-res .big', {scale:.3, rotation:-20, duration:1, ease:'elastic.out(1,.4)'}); confetti(s*8); }
     }
